@@ -1,0 +1,1633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sooraj Dr | Video Editor & Motion Designer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,800&display=swap" rel="stylesheet">
+<style>
+  @font-face {
+  font-family: 'Milker';
+  src: url('fonts/milker.woff2') format('woff2'),
+       url('fonts/milker.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+/* Typing Animation Styles */
+.typing-animation {
+  display: inline-block;
+  overflow: hidden;
+  position: relative;
+}
+
+.typing-animation::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    to left,
+    transparent,
+    rgba(255, 255, 255, 0.5),
+    transparent
+  );
+  background-size: 300% 100%;
+  animation: typing 2s ease-in-out infinite;
+}
+.contact-links a.btn{
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 15px 28px;
+  border-radius: 10px;
+  font: 500 13px 'JetBrains Mono', monospace;
+  letter-spacing: 0.04em;
+  color: var(--cream);
+  background: rgba(0,0,0,0.55);              /* keeps the waveform from showing through */
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.18);
+  text-decoration: none;
+  transition: background .25s ease, border-color .25s ease, transform .25s ease, box-shadow .25s ease;
+}
+.contact-links a.btn::after{
+  content: "↗";
+  transition: transform .25s ease;
+}
+.contact-links a.btn:hover{
+  border-color: rgba(255,255,255,0.6);
+  background: rgba(255,255,255,0.08);
+  color: var(--cream);
+  transform: translateY(-2px);
+}
+.contact-links a.btn:hover::after{ transform: translate(3px, -3px); }
+
+/* primary button */
+.contact-links a.btn-solid{
+  background: var(--red);
+  border-color: var(--red);
+  color: #fff;
+}
+.contact-links a.btn-solid:hover{
+  background: #ff1f3d;
+  border-color: #ff1f3d;
+  color: #fff;
+  box-shadow: 0 10px 30px rgba(250,0,33,0.35);
+}
+@keyframes typing {
+  0%, 100% {
+    background-position: 300% 0;
+  }
+  50% {
+    background-position: 100% 0;
+  }
+}
+
+/* Prevent the liquid glass effect from interfering */
+.typing-animation .liquid-glass {
+  filter: blur(0);
+}
+
+  :root{
+    --bg: #000000;
+    --red: #fa0021;
+    --cream: #efebe4;
+    --grey: #8c8680;
+    --grey-dim: #4a453f;
+    --line: #2a2523;
+    /* Liquid Glass Palette */
+    --glass-bg: linear-gradient(135deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02));
+    --glass-border: rgba(255, 255, 255, 0.15);
+    --glass-shadow: 0 8px 32px rgba(0,0,0,0.4);
+  }
+
+  /* Selection Highlighting */
+  ::selection { background: var(--red); color: var(--cream); }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--cream);
+    font-family:'Space Grotesk',sans-serif;
+    overflow-x:hidden;
+    background: radial-gradient(circle at 50% 50%, #0c0c0c, #000000); 
+  }
+
+  .display{font-family:'Anton',sans-serif;text-transform:uppercase;letter-spacing:0.02em;}
+  .mono{font-family:'JetBrains Mono',monospace;}
+
+  /* --- INTERACTIVE LIQUID GLASS CORE --- */
+  .liquid-glass {
+    position: relative;
+    overflow: hidden; 
+    border-radius: 20px;
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px) saturate(180%) contrast(1.08);
+    -webkit-backdrop-filter: blur(20px) saturate(180%) contrast(1.08);
+    border: 1px solid var(--glass-border);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), inset 0 -1px 12px rgba(255,255,255,0.03), var(--glass-shadow);
+    transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1), border-color 0.4s ease, box-shadow 0.4s ease;
+  }
+
+  .liquid-glass::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,0.18) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .liquid-glass::after {
+    content: '';
+    position: absolute;
+    inset: -40%;
+    border-radius: inherit;
+    background: linear-gradient(120deg, transparent 30%, rgba(255,255,255,0.14) 47%, rgba(255,255,255,0.02) 53%, transparent 70%);
+    transform: translateX(calc((var(--mx, 50%) - 50%) * 0.4)) translateY(calc((var(--my, 50%) - 50%) * 0.4));
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .liquid-glass:hover::before { opacity: 1; }
+  .liquid-glass:hover::after { opacity: 1; }
+  .liquid-glass:hover {
+    border-color: rgba(255, 255, 255, 0.35);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), inset 0 -1px 16px rgba(120,6,6,0.1), 0 12px 40px rgba(0,0,0,0.5);
+  }
+
+  /* --- HEADER & LOGO BRANDING --- */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:1000;
+    display:flex;justify-content:space-between;align-items:center;
+    padding:24px 50px;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.85), transparent);
+  }
+
+  .logo-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02));
+    backdrop-filter: blur(16px) saturate(140%);
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+    transition: transform 0.3s ease;
+  }
+
+  .logo-badge, .logo-badge:link, .logo-badge:visited, .logo-badge:hover, .logo-badge:active { text-decoration: none; }
+  .logo-badge .inner-val { position: relative; z-index: 2; font-family: 'Anton'; font-size: 24px; color: var(--red); text-decoration: none; }
+  .logo-badge .red-num { color: var(--red); }
+  .logo-badge:hover .inner-val { text-shadow: 0 0 8px rgba(120,6,6,0.7); }
+
+  header nav{display:flex;gap:32px;}
+  header nav a{color:var(--grey); font-family:'JetBrains Mono',monospace; font-size:12px; transition:0.3s;}
+  header nav a:hover{color:var(--cream);}
+
+  /* --- HERO SECTION --- */
+  .hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:0 8%;position:relative;}
+  
+  .hero-eyebrow{
+    font-family:'JetBrains Mono',monospace;font-size:13px;
+    color:var(--red);letter-spacing:0.2em;margin-bottom:8px;
+    display:flex;align-items:center;gap:10px;
+  }
+  .hero-eyebrow::before{
+    content: '';width:8px;height:8px;background:var(--red);
+    border-radius:50%;animation:pulse 1.6s ease-in-out infinite;
+  }
+  @keyframes pulse{
+    0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(120,6,6,0.6);}
+    50%{opacity:0.6;box-shadow:0 0 0 8px rgba(120,6,6,0);}
+  }
+
+  .hero-intro h1{font-size: clamp(60px, 12vw, 140px); line-height: 0.9; color: var(--red); margin-bottom: 20px;}
+  .hero-sub{max-width: 550px; font-size: 18px; color: var(--grey); line-height: 1.6; margin-top: 24px;}
+
+/* Photo Template - Increased Size & moved "left" by reducing container gap */
+.hero-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  position: relative;
+}
+
+.photo-frame {
+  position: absolute;
+  flex-shrink: 0;
+  width: 350px;
+  height: 400px;
+  overflow: hidden;
+  border-radius: 14px;
+  margin-bottom: 8px;
+  top: -100px;
+  left: 1100px;
+  transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.hero-top .photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-top .photo-frame.no-photo {
+  border: 1px dashed var(--line);
+}
+
+.hero-top .photo-frame.no-photo::before {
+  content: 'DROP PHOTO HERE';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--grey-dim);
+  padding: 20px;
+}
+
+.hero-top .photo-frame .frame-corner {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-color: var(--red);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.hero-top .photo-frame .frame-corner.tl {
+  top: 10px;
+  left: 10px;
+  border-top: 2px solid;
+  border-left: 2px solid;
+}
+
+.hero-top .photo-frame .frame-corner.br {
+  bottom: 10px;
+  right: 10px;
+  border-bottom: 2px solid;
+  border-right: 2px solid;
+}
+
+.hero-top .photo-frame .frame-tag {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  z-index: 2;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.05em;
+  color: var(--red);
+  background: rgba(0, 0, 0, 0.65);
+  padding: 3px 8px;
+}
+
+@media (max-width: 768px) {
+  .hero-top {
+    flex-direction: column-reverse;
+    align-items: center;
+    text-align: center;
+  }
+  .hero-top .photo-frame {
+    width: 280px;
+    height: 350px;
+    top: 10px;
+    left: 10px;
+  }
+}
+  /* Scroll Indicator */
+  .hero-scroll{
+    position:absolute;bottom:40px;left:40px;
+    font-family:'JetBrains Mono',monospace;font-size:11px;
+    color:var(--grey-dim);letter-spacing:0.1em;
+    display:flex;align-items:center;gap:10px;
+  }
+  .hero-scroll .bar{width:1px;height:40px;background:var(--grey-dim);position:relative;overflow:hidden;}
+  .hero-scroll .bar::after{content:'' ;position:absolute;top:-40px;left:0;width:100%;height:40px;background:var(--red);animation:scrolldown 1.8s ease-in-out infinite;}
+  @keyframes scrolldown{0%{top:-40px;}100%{top:40px;}}
+
+  /* Projects Grid */
+  #work { padding: 90px 5%; }
+  .section-header{display:flex;flex-direction:column;align-items:center;text-align:center;margin-bottom:64px;}
+  .section-header h2{font-size:clamp(44px,8vw,90px);line-height:0.9;color:var(--red);}
+  .section-head_count{font-family:'JetBrains Mono',monospace;color:var(--grey);font-size:13px;margin-top:16px;letter-spacing:0.15em;}
+
+  .projects-grid{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .project-card {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 9 / 16;
+    background: #1a1a1a;
+    border: 1px solid var(--glass-border);
+    transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1), border-color 0.4s ease;
+  }
+  .project-card:hover { transform: scale(1.02); border-color: var(--red); }
+
+  .project-card .tc-range{
+    position: absolute; top: 15px; left: 20px; z-index: 2;
+    font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--red);
+    letter-spacing:0.05em;
+  }
+
+  .project-card .overlay{
+    position: absolute; bottom: 0; left: 0; right: 0; z-index: 2;
+    padding: 24px;
+    background: linear-gradient(transparent, rgba(0,0,0,0.95));
+    width: 100%;
+  }
+  .project-card h3 {
+  font-family: 'Milker', sans-serif;
+  font-size: 20px;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  margin-bottom: 8px;
+  color: var(--cream);
+}
+  .project-card p{color:var(--grey);font-size:14px;line-height:1.4;}
+  .project-card .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;}
+  .project-card .tags span{
+    font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--grey);
+    border: 1px solid var(--line);padding:4px 8px;letter-spacing:0.04em;
+  }
+
+  /* --- Card video: sits behind all text/glass layers, never affects card size --- */
+  .project-card .card-media{
+    position: absolute; inset: 0; z-index: 0;
+    overflow: hidden; pointer-events: none;
+    background-size: cover;            /* thumbnail image lives here */
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+  .project-card .card-media video{
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    object-fit: cover; object-position: center;
+    display: block;
+    opacity: 0;                        /* hidden until playing -> thumbnail shows */
+    transition: opacity .35s ease;
+  }
+  .project-card .card-media video.is-playing{ opacity: 1; }
+  /* soft top scrim so the red IN/OUT timecode stays readable over bright footage */
+  .project-card .card-media::after{
+    content: ''; position: absolute; inset: 0 0 auto 0; height: 70px;
+    background: linear-gradient(rgba(0,0,0,.55), transparent);
+  }
+/* --- Project cards: no glass effect --- */
+.project-card.liquid-glass{
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  background: #1a1a1a;
+  box-shadow: none;
+}
+.project-card.liquid-glass::before,
+.project-card.liquid-glass::after{
+  display: none;          /* removes the cursor glow and the diagonal shine */
+}
+.project-card.liquid-glass:hover{
+  box-shadow: none;       /* removes the glassy hover shadow */
+}
+  /* Tools */
+  .tools-grid{display:flex;flex-wrap:wrap;gap:12px;padding:20px 0;justify-content:center;}
+  .tool-pill {
+    position: relative; z-index: 2;
+    font-family:'JetBrains Mono',monospace;
+    padding:12px 24px;border:1px solid var(--line);
+    background: var(--glass-bg); backdrop-filter: blur(8px);
+    border-radius:50px; transition:all .2s;
+  }
+  .tool-pill:hover{border-color:var(--red);color:var(--cream);}
+
+  /* Contact */
+  .contact{padding: 90px 8%; text-align: center;}
+  .contact h2{font-size: clamp(40px,8vw,90px);line-height:0.95;margin-bottom:40px;}
+  .contact-pill {
+    padding: 40px;
+    border-radius: 100px;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    display: inline-block;
+  }
+  .contact-links{display:flex;gap:32px;justify-content:center;}
+  .contact-links a{
+    font-family:'JetBrains Mono',monospace;font-size:14px;color:var(--grey);
+    border-bottom:1px solid var(--line);padding-bottom:4px;transition:all .2s;
+  }
+  .contact-links a:hover{color:var(--red);border-color:var(--red);}
+
+  @media (max-width: 1024px) { .projects-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 768px) {
+    .projects-grid { grid-template-columns: 1fr; max-width: 400px; margin: auto; }
+    header { padding: 15px 20px; }
+    .hero { padding: 0 15%; }
+  }
+
+  .reveal{opacity:0;transform:translateY(30px);transition:all 0.8s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+
+  /* --- BACKGROUND: INTERACTIVE TIMELINE (canvas) --- */
+  
+#bottom-fade{
+  position: fixed; left: 0; right: 0; bottom: 0;
+  height: 35vh;                      /* how tall the fade is */
+  z-index: -1; pointer-events: none;
+  background: linear-gradient(to top, #000 0%, rgba(0,0,0,0) 100%);
+}
+  #bg-timeline{
+  position: fixed; inset: 0; z-index: -1;
+  width: 100%; height: 100%;
+  display: block; pointer-events: none;
+  
+  opacity: 0.3;   /* 1 = full, 0.15 = half, 0.3 = very subtle */
+  
+}
+
+  /* --- SHINY CTA BUTTON (red theme) --- */
+  @property --gradient-angle{ syntax:"<angle>"; initial-value:0deg; inherits:false; }
+  @property --gradient-angle-offset{ syntax:"<angle>"; initial-value:0deg; inherits:false; }
+  @property --gradient-percent{ syntax:"<percentage>"; initial-value:5%; inherits:false; }
+  @property --gradient-shine{ syntax:"<color>"; initial-value:white; inherits:false; }
+
+  .shiny-cta{
+    --shiny-bg: var(--bg);
+    --shiny-bg-subtle: #1a1a1a;
+    --shiny-fg: var(--cream);
+    --shiny-highlight: var(--red);
+    --shiny-highlight-subtle: #c94040;
+    --animation: gradient-angle linear infinite;
+    --duration: 3s;
+    --shadow-size: 2px;
+    --transition: 800ms cubic-bezier(0.25, 1, 0.5, 1);
+
+    isolation:isolate;
+    position:relative;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+    cursor:pointer;
+    outline-offset:4px;
+    padding:14px 28px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:13px;
+    letter-spacing:0.05em;
+    line-height:1.2;
+    font-weight:500;
+    text-decoration:none;
+    border:1px solid transparent;
+    border-radius:360px;
+    color:var(--shiny-fg);
+    background: linear-gradient(var(--shiny-bg), var(--shiny-bg)) padding-box,
+      conic-gradient(
+        from calc(var(--gradient-angle) - var(--gradient-angle-offset)),
+        transparent,
+        var(--shiny-highlight) var(--gradient-percent),
+        var(--gradient-shine) calc(var(--gradient-percent) * 2),
+        var(--shiny-highlight) calc(var(--gradient-percent) * 3),
+        transparent calc(var(--gradient-percent) * 4)
+      ) border-box;
+    box-shadow: inset 0 0 0 1px var(--shiny-bg-subtle);
+    transition: var(--transition);
+    transition-property: --gradient-angle-offset, --gradient-percent, --gradient-shine, box-shadow;
+  }
+
+  .shiny-cta::before,
+  .shiny-cta::after{
+    content:"";
+    pointer-events:none;
+    position:absolute;
+    inset-inline-start:50%;
+    inset-block-start:50%;
+    translate:-50% -50%;
+    z-index:-1;
+  }
+
+  .shiny-cta:active{ translate:0 1px; }
+
+  .shiny-cta::before{
+    --size: calc(100% - var(--shadow-size) * 3);
+    --position: 2px;
+    --space: calc(var(--position) * 2);
+    width:var(--size); height:var(--size);
+    background: radial-gradient(circle at var(--position) var(--position), white calc(var(--position) / 4), transparent 0) padding-box;
+    background-size: var(--space) var(--space);
+    background-repeat: space;
+    mask-image: conic-gradient(from calc(var(--gradient-angle) + 45deg), black, transparent 10% 90%, black);
+    border-radius:inherit;
+    opacity:0.4;
+    z-index:-1;
+  }
+
+  .shiny-cta::after{
+    --animation: shiny-shimmer linear infinite;
+    width:100%; aspect-ratio:1;
+    background: linear-gradient(-50deg, transparent, var(--shiny-highlight), transparent);
+    mask-image: radial-gradient(circle at bottom, transparent 40%, black);
+    opacity:0.6;
+  }
+
+  .shiny-cta span{ z-index:1; position:relative; }
+
+  .shiny-cta,
+  .shiny-cta::before,
+  .shiny-cta::after{
+    animation: var(--animation) var(--duration), var(--animation) calc(var(--duration) / 0.4) reverse paused;
+    animation-composition: add;
+  }
+
+  .shiny-cta:is(:hover, :focus-visible){
+    --gradient-percent: 20%;
+    --gradient-angle-offset: 95deg;
+    --gradient-shine: var(--shiny-highlight-subtle);
+    box-shadow: inset 0 0 0 1px var(--shiny-bg-subtle), 0 0 24px rgba(120,6,6,0.35);
+  }
+
+  .shiny-cta:is(:hover, :focus-visible),
+  .shiny-cta:is(:hover, :focus-visible)::before,
+  .shiny-cta:is(:hover, :focus-visible)::after{
+    animation-play-state: running;
+  }
+
+  @keyframes gradient-angle{ to{ --gradient-angle: 360deg; } }
+  @keyframes shiny-shimmer{ to{ rotate: 360deg; } }
+
+  /* Reconcile with pre-existing .contact-links a rules (higher-specificity
+     overrides only — nothing above this line is removed or altered) */
+  .contact-links a.shiny-cta{
+    border-bottom: none;
+    padding-bottom: 14px;
+    color: var(--shiny-fg);
+    transition: var(--transition);
+    transition-property: --gradient-angle-offset, --gradient-percent, --gradient-shine, box-shadow;
+  }
+  .contact-links a.shiny-cta:hover{
+    border-color: transparent;
+    color: var(--shiny-fg);
+  }
+
+  /* Same reconcile for .tool-pill — nothing above this line touched */
+  .tool-pill.shiny-cta:hover{
+    border-color: transparent;
+    color: var(--shiny-fg);
+  }
+
+  @media (max-width: 480px){
+    .contact-links{ flex-wrap:wrap; gap:16px; }
+    .shiny-cta{ padding:12px 22px; font-size:12px; }
+  }
+
+/* ================= TEXT ANIMATION ================= */
+:root{ --ease-out: cubic-bezier(0.16, 1, 0.3, 1); }
+
+/* hero text stays hidden until the script has split it (prevents a flash) */
+.js-anim .hero-eyebrow,
+.js-anim .hero-intro p,
+.js-anim .hero-intro h1,
+.js-anim .hero-sub{ visibility:hidden; }
+
+.sr-only{ position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0; }
+
+.ta-word{ display:inline-block; white-space:nowrap; }
+.ta-unit{ display:inline-block; }
+
+/* 1. RISE - letters / words slide up out of a mask (headings) */
+.ta-mask{ display:inline-block; overflow:hidden; vertical-align:top; padding:0.12em 0.04em; margin:-0.12em -0.04em; }
+.ta-rise .ta-unit{
+  transform:translateY(130%);
+  transition:transform 1.1s var(--ease-out);
+  transition-delay:calc(var(--i) * var(--stagger) + var(--d));
+}
+.ta-rise.is-in .ta-unit{ transform:translateY(0); }
+
+/* 2. SOFT - words fade + un-blur upward (paragraphs) */
+.ta-soft .ta-unit{
+  opacity:0; transform:translateY(0.6em); filter:blur(6px);
+  transition:opacity .9s var(--ease-out), transform .9s var(--ease-out), filter .9s var(--ease-out);
+  transition-delay:calc(var(--i) * var(--stagger) + var(--d));
+}
+.ta-soft.is-in .ta-unit{ opacity:1; transform:none; filter:blur(0); }
+
+/* 3. FADE - small mono labels / tags */
+.ta-fade{
+  opacity:0; transform:translateY(14px);
+  transition:opacity .9s var(--ease-out), transform .9s var(--ease-out);
+  transition-delay:var(--d);
+}
+.ta-fade.is-in{ opacity:1; transform:none; }
+
+/* ================= WHAT I DID ================= */
+.did{
+  --did-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  width:84%;              /* same 8% side margins as the hero, so left edges line up */
+  max-width:1320px;
+  margin:0 auto;
+  padding:90px 0;
+}
+
+/* heading row */
+.did-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+  gap:24px;
+  flex-wrap:wrap;
+  padding-bottom:22px;
+  margin-bottom:48px;
+  border-bottom:1px solid rgba(255,255,255,0.1);
+}
+.did-head h2{
+  font-family:'Anton',sans-serif;
+  font-weight:400;
+  text-transform:uppercase;
+  letter-spacing:0.02em;
+  font-size:clamp(56px, 9vw, 120px);
+  line-height:0.9;
+  color:var(--cream);
+}
+.did-head h2 .accent{ color:var(--red); }
+.did-label{
+  font-family:'JetBrains Mono',monospace;
+  font-size:11px;
+  letter-spacing:0.25em;
+  text-transform:uppercase;
+  color:var(--grey);
+  padding-bottom:6px;
+}
+
+/* one row = track label + lane */
+.did-rows{ display:flex; flex-direction:column; gap:12px; }
+.did-row{
+  display:grid;
+  grid-template-columns:54px 1fr;
+  gap:14px;
+  align-items:stretch;
+}
+.did-track{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:10px;
+  background:rgba(255,255,255,0.03);
+  border:1px solid rgba(255,255,255,0.1);
+  font-family:'JetBrains Mono',monospace;
+  font-size:11px;
+  letter-spacing:0.08em;
+  color:var(--grey);
+}
+.did-lane{
+  display:flex;
+  align-items:center;
+  padding:9px 0;
+  border-top:1px solid rgba(255,255,255,0.07);
+  border-bottom:1px solid rgba(255,255,255,0.07);
+  background-image:repeating-linear-gradient(90deg, rgba(255,255,255,0.025) 0 1px, transparent 1px 120px);
+}
+
+/* the clip: --start = where it begins, --width = how long it is */
+.did-clip{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:24px;
+  flex-shrink:0;
+  min-height:116px;       /* same height for every clip = every row lines up */
+  margin-left:var(--start, 0%);
+  width:var(--width, 100%);
+  padding:20px 24px;
+  border-radius:8px;
+  background:rgba(255,255,255,0.06);
+  border:1px solid rgba(255,255,255,0.14);
+}
+.did-clip.red{
+  background:linear-gradient(180deg, rgba(250,0,33,0.22), rgba(250,0,33,0.10));
+  border-color:rgba(250,0,33,0.55);
+}
+.did-clip h3{
+  font-family:'Anton',sans-serif;
+  font-weight:400;
+  text-transform:uppercase;
+  letter-spacing:0.02em;
+  font-size:24px;
+  line-height:1.1;
+  margin-bottom:6px;
+}
+.did-clip p{
+  font-size:14px;
+  line-height:1.5;
+  color:var(--grey);
+  max-width:560px;
+}
+.did-stat{
+  flex-shrink:0;
+  min-width:150px;
+  text-align:right;
+  font-family:'Anton',sans-serif;
+  font-size:clamp(36px, 5vw, 64px);
+  line-height:1;
+  letter-spacing:0.02em;
+  color:var(--red);
+  white-space:nowrap;
+}
+
+/* scroll-in: the clip "wipes" onto the timeline, then its text fades in */
+.did.did-ready .did-clip{
+  clip-path:inset(0 100% 0 0 round 8px);
+  transition:clip-path 1.2s var(--did-ease) calc(var(--i, 0) * 120ms);
+}
+.did.did-ready .did-text,
+.did.did-ready .did-stat{
+  opacity:0;
+  transform:translateX(-14px);
+  transition:opacity .8s var(--did-ease) calc(var(--i, 0) * 120ms + 350ms),
+             transform .8s var(--did-ease) calc(var(--i, 0) * 120ms + 350ms);
+}
+.did.did-ready .did-row.in .did-clip{ clip-path:inset(0 0 0 0 round 8px); }
+.did.did-ready .did-row.in .did-text,
+.did.did-ready .did-row.in .did-stat{ opacity:1; transform:none; }
+
+@media (max-width:768px){
+  .did{ width:90%; padding:70px 0; }
+  .did-row{ grid-template-columns:40px 1fr; gap:10px; }
+  .did-clip{ margin-left:0; width:100%; min-height:0; padding:16px; }
+  .did-clip h3{ font-size:20px; }
+  .did-stat{ min-width:0; font-size:32px; }
+}
+@media (prefers-reduced-motion: reduce){
+  .did.did-ready .did-clip{ clip-path:none; transition:none; }
+  .did.did-ready .did-text,
+  .did.did-ready .did-stat{ opacity:1; transform:none; transition:none; }
+}
+/* ================= BIG CLEAN TOOL BUTTONS ================= */
+.tools-grid .tool-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  /* Increased padding for a "chunky" look */
+  padding: 10px 15px; 
+  font-family: 'JetBrains Mono', monospace;
+  /* Significant font size increase to match the heading scale */
+  font-size: 17px; 
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  line-height: 1.2;
+  color: var(--cream);
+  
+  /* Site-consistent glass */
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 60px;
+  backdrop-filter: blur(15px) saturate(180%) contrast(1.08);
+  -webkit-backdrop-filter: blur(15px) saturate(180%) contrast(1.08);
+  box-shadow: var(--glass-shadow);
+  
+  cursor: pointer;
+  transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1), 
+              border-color 0.4s ease, 
+              box-shadow 0.4s ease;
+}
+
+.tools-grid .tool-pill:hover {
+  border-color: var(--red);
+  /* Intense glow on hover to match the red theme */
+  box-shadow: 0 0 30px rgba(250, 0, 33, 0.3);
+  color: #fff;
+}
+
+
+.tools-grid .tool-pill:hover {
+  border-color: var(--red);
+  /* Adds a subtle red glow on hover to match the "REC" and "Project" highlights */
+  box-shadow: 0 0 20px rgba(250, 0, 33, 0.2);
+  color: #fff;
+}
+
+/* ================= SIGNATURE FOOTER BAND ================= */
+.site-footer{
+  position: relative;
+  background: #000;
+  padding: 70px 0 32px;
+}
+/* feathered fade so the timeline background dissolves into the footer */
+.site-footer::before{
+  content: "";
+  position: absolute;
+  left: 0; right: 0;
+  top: -80px;
+  height: 80px;
+  pointer-events: none;
+  background: linear-gradient(to bottom,
+    rgba(0,0,0,0) 0%,
+    rgba(0,0,0,0.35) 40%,
+    rgba(0,0,0,0.8) 75%,
+    #000 100%);
+}
+.site-footer .footer-band{
+  width: 100%;
+  background: #f2f2f2;
+  padding: 14px 5%;
+  text-align: center;
+}
+.site-footer .footer-band p{
+  margin: 0;
+  color: #0d0d0d;
+  font-family: 'Archivo', 'Space Grotesk', sans-serif;
+  font-stretch: 125%;
+  font-weight: 800;
+  font-size: clamp(11px, 1.7vw, 22px);
+  letter-spacing: 0.02em;
+  line-height: 1.35;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.site-footer .footer-meta{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px 24px;
+  padding: 20px 5% 0;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--grey);
+}
+.site-footer .footer-meta a{
+  color: var(--grey);
+  text-decoration: none;
+  transition: color .25s ease;
+}
+.site-footer .footer-meta a:hover{ color: var(--red); }
+.site-footer .footer-meta .open{
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--cream);
+}
+.site-footer .footer-meta .open i{
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--red);
+  animation: footerPulse 1.8s ease-out infinite;
+}
+@keyframes footerPulse{
+  0%   { box-shadow: 0 0 0 0 rgba(250,0,33,0.6); }
+  70%  { box-shadow: 0 0 0 9px rgba(250,0,33,0); }
+  100% { box-shadow: 0 0 0 0 rgba(250,0,33,0); }
+}
+@media (prefers-reduced-motion: reduce){
+  .site-footer .footer-meta .open i{ animation: none; }
+}
+@media (max-width: 768px){
+  .site-footer{ padding: 50px 0 28px; }
+  .site-footer .footer-band{ padding: 14px 6%; }
+  .site-footer .footer-meta{ flex-wrap: wrap; justify-content: center; padding: 18px 6% 0; font-size: 10px; }
+}
+
+/* ================= MOBILE HERO FIX (phones only, desktop untouched) ================= */
+@media (max-width: 768px){
+  .hero{
+    min-height: 100vh;
+    min-height: 100svh;            /* accounts for the browser address bar on phones */
+    padding: 110px 7% 90px;        /* clears the fixed header; wider text column */
+  }
+  .hero-top{ gap: 0; }
+  /* photo joins the normal flow (above the name) instead of floating over the text */
+  .hero-top .photo-frame{
+    position: relative;
+    top: auto;
+    left: auto;
+    width: min(280px, 72vw);
+    height: calc(min(280px, 72vw) * 1.25);
+    margin: 0 auto 28px;
+  }
+}
+</style>
+<script>document.documentElement.classList.add('js-anim');</script>
+</head>
+<body class="bg-black">
+
+<canvas id="bg-timeline" aria-hidden="true"></canvas>
+<div id="bottom-fade"></div>
+
+<header>
+  <a href="#top" class="logo-badge liquid-glass">
+    <div class="inner-val">4<span class="red-num">7</span></div>
+  </a>
+  <nav>
+    <a href="#work">WORK</a>
+    <a href="#tools">TOOLS</a>
+    <a href="#contact">CONTACT</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-eyebrow">REC · BASED IN TRIVANDRUM, KERALA</div>
+  <div class="hero-top">
+    <div class="hero-intro">
+      <p style="font-family:'JetBrains Mono',monospace; font-size: 14px; letter-spacing: 0.3em; color: var(--cream); margin-bottom: 8px;">HI, I'M</p>
+      <h1 class="display">SOORAJ DR</h1>
+    </div>
+    <!-- PHOTO TEMPLATE -->
+    <div class="photo-frame liquid-glass">
+      <img src="profile.jpg" alt="Sooraj Dr" onerror="this.style.display='none'; this.closest('.photo-frame').classList.add('no-photo')">
+      <div class="frame-corner tl"></div>
+      <div class="frame-corner br"></div>
+      <div class="frame-tag">DSC_0047</div>
+    </div>
+  </div>
+  <div class="hero-sub">
+    Self-taught video editor and videographer crafting riveting visuals through creative storytelling, dynamic transitions, and fast-paced edits. Helping creators and brands bring their ideas to life. Always learning, experimenting, and building things — including this site.
+  </div>
+  <div class="hero-scroll"><div class="bar"></div>SCROLL</div>
+</section>
+
+<section class="did" id="did">
+  <div class="did-head">
+    <h2>What <span class="accent">I Did</span></h2>
+    <div class="did-label">A LITTLE BIT OF EVERYTHING. A LOT OF STORYTELLING.</div>
+  </div>
+
+  <div class="did-rows">
+    <div class="did-row">
+      <div class="did-track">V1</div>
+      <div class="did-lane">
+        <article class="did-clip red" style="--start:0%; --width:74%; --i:0">
+          <div class="did-text">
+            <h3>Reels &amp; SHORT-FORM CONTENT</h3>
+            <p>Fast, rhythmic edits for Instagram and YouTube Shorts, made to hold attention to the last frame.</p>
+          </div>
+          <div class="did-stat">1000+</div>
+        </article>
+      </div>
+    </div>
+
+    <div class="did-row">
+      <div class="did-track">V2</div>
+      <div class="did-lane">
+        <article class="did-clip" style="--start:0%; --width:89%; --i:1">
+          <div class="did-text">
+            <h3>FOLLOWERS GAINED FOR CLIENTS</h3>
+            <p>Grew a client's audience past 50,000 followers.</p>
+          </div>
+          <div class="did-stat">50K+</div>
+        </article>
+      </div>
+    </div>
+
+    <div class="did-row">
+      <div class="did-track">V3</div>
+      <div class="did-lane">
+        <article class="did-clip red" style="--start:0%; --width:45%; --i:2">
+          <div class="did-text">
+            <h3>Wedding Films</h3>
+            <p>Cinematic films that keep the best moments of the day.</p>
+          </div>
+          <div class="did-stat">15+</div>
+        </article>
+      </div>
+    </div>
+
+    <div class="did-row">
+      <div class="did-track">V4</div>
+      <div class="did-lane">
+        <article class="did-clip" style="--start:0%; --width:64%; --i:3">
+          <div class="did-text">
+            <h3>YouTube Videos</h3>
+            <p>Long-form edits, from the first cut to the final export.</p>
+          </div>
+          <div class="did-stat">100+</div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="timecode-rule">
+    <span class="tc"></span>
+    <div class="track"></div>
+    <span class="tc"></span>
+  </div>
+  <div class="section-header">
+    <h2 class="display">Projects</h2>
+    <div class="section-head_count">RECENT PROJECTS</div>
+  </div>
+
+  <div class="projects-grid">
+    <div class="project-card liquid-glass reveal">
+      <div class="card-media" style="background-image:url('thumbnails/whiterig.jpg')">
+        <video src="videos/white-rig.mp4" muted loop playsinline preload="metadata"></video>
+      </div>
+      <div class="tc-range"></div>
+      <div class="overlay">
+        <h3 class="display">WHITEOUT</h3>
+        <p>PC BUILD SHOWCASE</p>
+        <div class="tags"><span class="tag">SPEED RAMP</span><span class="tag">PHASING</span></div>
+      </div>
+    </div>
+    <div class="project-card liquid-glass reveal">
+      <div class="card-media" style="background-image:url('thumbnails/health-advice.jpg')">
+        <video src="videos/health-advice.mp4" muted loop playsinline preload="metadata"></video>
+      </div>
+      <div class="tc-range"></div>
+      <div class="overlay">
+        <h3 class="display">FOOD FOR THOUGHT</h3>
+        <p>WELLNESS FOCUSED</p>
+        <div class="tags"><span class="tag">MULTI_CAM</span><span class="tag">PREMIERE PRO</span></div>
+      </div>
+    </div>
+    <div class="project-card liquid-glass reveal">
+      <div class="card-media" style="background-image:url('thumbnails/flagship-aesthetic-pc.jpg')">
+        <video src="videos/flagship-aesthetic-pc.mp4" muted loop playsinline preload="metadata"></video>
+      </div>
+      <div class="tc-range"></div>
+      <div class="overlay">
+        <h3 class="display">COSMIC DRIFT</h3>
+        <p>PREMIUM PC SHOWCASE</p>
+        <div class="tags"><span class="tag">FAST PHASING</span><span class="tag">AFTER EFFECTS</span></div>
+      </div>
+    </div>
+    <div class="project-card liquid-glass reveal">
+      <div class="card-media" style="background-image:url('thumbnails/spidey-rig.jpg')">
+        <video src="videos/spidey-rig.mp4" muted loop playsinline preload="metadata"></video>
+      </div>
+      <div class="tc-range"></div>
+      <div class="overlay">
+        <h3 class="display">SPIDER VERSE</h3>
+        <p>GAMING PC</p>
+        <div class="tags"><span class="tag">SPEED RAMP</span><span class="tag">AFTER EFFECTS</span></div>
+      </div>
+    </div>
+    <div class="project-card liquid-glass reveal">
+      <div class="card-media" style="background-image:url('thumbnails/wwm.jpg')">
+        <video src="videos/wwm.mp4" muted loop playsinline preload="metadata"></video>
+      </div>
+      <div class="tc-range"></div>
+      <div class="overlay">
+        <h3 class="display">PHASE SHIFT</h3>
+        <p>CUSTOM GAMING PC</p>
+        <div class="tags"><span class="tag">CLEAN VISUALS</span><span class="tag">SHORT_FORM</span></div>
+      </div>
+    </div>
+    <div class="project-card liquid-glass reveal">
+      <div class="card-media" style="background-image:url('thumbnails/vw-car.jpg')">
+        <video src="videos/vw-car.mp4" muted loop playsinline preload="metadata"></video>
+      </div>
+      <div class="tc-range"></div>
+      <div class="overlay">
+        <h3 class="display">STREET PRESENCE</h3>
+        <p>AUTOMOTIVE EDIT</p>
+        <div class="tags"><span class="tag">CAR CINEMATICS</span><span class="tag">AFTER EFFECTS</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="tools" style="padding: 90px 8%; text-align:center;">
+  <div class="timecode-rule" style="justify-content:center;">
+    <span class="tc"></span>
+    <div class="track"></div>
+    <span class="tc"></span>
+      <span class="tc"></span>
+  </div>
+  <div class="section-header" style="margin-bottom:20px;">
+    <h2 class="display">The Toolkit</h2>
+    <div class="section-head_count"></div>
+  </div>
+  <p style="color: var(--grey); margin-bottom: 30px;">THE SOFTWARE I LIVE IN</p>
+<div class="tools-grid">
+  <div class="tool-pill liquid-glass">After Effects</div>
+  <div class="tool-pill liquid-glass">Premiere Pro</div>
+  <div class="tool-pill liquid-glass">Topaz Video AI</div>
+  <div class="tool-pill liquid-glass">Photoshop</div>
+</div>
+
+</section>
+
+<section id="contact" class="contact">
+  <div class="timecode-rule" style="justify-content: center; width: 100%;">
+    <span class="tc">TALK TO ME</span>
+    <div class="track" style="width: 200px;"></div>
+    <span class="tc"></span>
+  </div>
+  <h2 class="display">Let's build the <span style="color:var(--red)">next thing.</span></h2>
+<div class="contact-links">
+  <a href="mailto:soorajdr920@gmail.com" class="btn btn-solid"><span>Email</span></a>
+  <a href="https://www.linkedin.com/in/sooraj-dr-173059276/" class="btn" target="_blank" rel="noopener"><span>LinkedIn</span></a>
+</div>
+</section>
+
+<footer class="site-footer">
+  <div class="footer-band">
+    <p>A Mind in Motion.</p>
+  </div>
+  <div class="footer-meta">
+    <span class="open"><i></i>OPEN FOR NEW PROJECTS</span>
+    <span>© 2026 SOORAJ DR</span>
+    <a href="#">BACK TO TOP ↑</a>
+  </div>
+</footer>
+
+<script>
+  const items = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); observer.unobserve(e.target); } });
+  },{threshold:0.15});
+  items.forEach(i=>observer.observe(i));
+
+  function initLiquidGlass() {
+    const elements = document.querySelectorAll('.liquid-glass');
+    elements.forEach(el => {
+      el.addEventListener('mousemove', (e) => {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || window.innerWidth < 768) return;
+
+        const rect = el.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const px = (x / rect.width) * 100;
+        const py = (y / rect.height) * 100;
+
+        el.style.setProperty('--mx', `${px}%`);
+        el.style.setProperty('--my', `${py}%`);
+
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+        const moveX = (x - centerX) / centerX;
+        const moveY = (y - centerY) / centerY;
+
+        el.style.transform = `perspective(1000px) rotateX(${(moveY * 5).toFixed(2)}deg) rotateY(${(-moveX * 5).toFixed(2)}deg)`;
+      });
+
+      el.addEventListener('mouseleave', () => {
+        el.style.setProperty('--mx', '50%');
+        el.style.setProperty('--my', '50%');
+        el.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg)`;
+      });
+    });
+  }
+
+  window.addEventListener('DOMContentLoaded', () => {
+    initLiquidGlass();
+  });
+</script>
+<script>
+(function timelineBG(){
+  const canvas = document.getElementById('bg-timeline');
+  if (!canvas || !canvas.getContext) return;
+  const ctx = canvas.getContext('2d');
+
+  /* ---- settings you can tweak ---- */
+  const PPS = 200;            // zoom: pixels per second
+  const FPS = 24;            // timecode frame rate
+  const LANE_H = 70, LANE_GAP = 6;
+  const RULER_TOP = 100;     // ruler sits just under your fixed header
+  const HEAD_W = 52;         // track-label column width (desktop only)
+  const LOOP_SEC = 150;      // clip pattern repeats every 150s
+  const DRIFT = 6;           // auto-scroll speed (px/sec)
+  const THEME = 'mono';      // 'mono' = black/red/grey, 'premiere' = blue/teal/pink/orange
+  // rhythm of each track, top to bottom (repeats if there are more tracks)
+  // 'sparse' = short clips, big gaps | 'groups' = bursts | 'scattered' = random gaps | 'packed' = no gaps
+  const PATTERNS = ['sparse', 'groups', 'scattered', 'packed', 'groups', 'sparse'];
+
+  const RED = '250,0,33', CREAM = '239,235,228', GREY = '140,134,128';
+  const COLORS = THEME === 'premiere'
+    ? { video:'70,150,210', audio:'60,190,170', gfx:'220,120,220', accent:'240,160,40' }
+    : { video:CREAM, audio:GREY, gfx:RED, accent:RED };
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const NAMES = ['A-ROLL','B-ROLL','C0004.MP4','C0012.MP4','GFX','TITLE','VFX','SPEED RAMP','LUT','REEL_CUT'];
+
+  const mouse = { x: 0, y: 0, active: false };
+  let W, H, dpr, headW, lanes = [], playX = 0, T = 0;
+  let scrollSmooth = window.scrollY * 0.5;
+
+  function rng(seed){
+    return function(){
+      seed |= 0; seed = seed + 0x6D2B79F5 | 0;
+      let t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+
+    function makeWave(style, cnt, r){
+    const p = r() * 6;
+    const out = Array.from({ length: cnt }, () => 0.03 + r() * 0.03);   // quiet noise floor
+
+    if (style === 'speech'){
+      // random "words": different lengths, loudness and pauses
+      let k = 0;
+      while (k < cnt){
+        const len = 8 + Math.floor(r() * 40), loud = 0.35 + r() * 0.65;
+        for (let j = 0; j < len && k + j < cnt; j++){
+          const env = Math.sin(Math.PI * j / len);                       // fade in and out of each word
+          out[k + j] = Math.min(1, env * loud * (0.55 + r() * 0.45) + 0.04);
+        }
+        k += len + Math.floor(r() * 18);                                  // pause before the next word
+      }
+    } else if (style === 'music'){
+      // steady beat with a decay, on top of a dense bed
+      const beat = 10 + Math.floor(r() * 8);
+      for (let k = 0; k < cnt; k++){
+        const pulse = Math.pow(1 - (k % beat) / beat, 2);
+        out[k] = Math.min(1, 0.3 + 0.35 * pulse + 0.25 * Math.abs(Math.sin(k * 0.02 + p)) + r() * 0.15);
+      }
+    } else {
+      // sound effects: random hits that fade out
+      let decay = 0;
+      for (let k = 0; k < cnt; k++){
+        if (r() < 0.015) decay = 0.6 + r() * 0.4;
+        decay *= 0.93;
+        out[k] = Math.min(1, 0.05 + r() * 0.08 + decay * (0.6 + 0.4 * r()));
+      }
+    }
+    return out;
+  }
+
+  function build(){
+    const n = Math.max(3, Math.min(12, Math.floor((H - RULER_TOP - 24) / (LANE_H + LANE_GAP))));
+    const vCount = Math.ceil(n / 2);
+    const AUDIO_STYLES = ['speech', 'music', 'sfx'];
+    lanes = [];
+    for (let i = 0; i < n; i++){
+      const isVideo = i < vCount;
+      const kind = isVideo ? (i === 0 && vCount > 1 ? 'gfx' : 'video') : 'audio';
+      const style = isVideo ? kind : AUDIO_STYLES[(i - vCount) % 3];
+      const pattern = PATTERNS[i % PATTERNS.length];
+      const label = isVideo ? 'V' + (vCount - i) : 'A' + (i - vCount + 1);
+      const r = rng(1000 + i * 77);
+      const clips = [];
+      let t = r() * 6, run = 0;
+      while (t < LOOP_SEC){
+        let want = style === 'gfx' ? 1.5 + r() * 3.5 : style === 'video' ? 2.5 + r() * 7.5 : 6 + r() * 18;
+        if (pattern === 'sparse') want *= 0.5;
+        const len = Math.min(want, LOOP_SEC - t);
+        if (len > 1){
+          const c = { x: t * PPS, w: len * PPS, kind, accent: r() < 0.14, name: NAMES[(r() * NAMES.length) | 0] };
+          if (!isVideo) c.amps = makeWave(style, Math.max(2, Math.floor(c.w / 2) - 2), r);
+          clips.push(c);
+        }
+        let gap = 0;
+        if (pattern === 'sparse') gap = 4 + r() * 10;
+        else if (pattern === 'scattered') gap = r() < 0.6 ? 0.5 + r() * 4.5 : 0;
+        else if (pattern === 'groups'){ run++; if (run >= 2 + Math.floor(r() * 3)){ gap = 3 + r() * 5; run = 0; } }
+        t += len + gap;
+      }
+      lanes.push({ label, isVideo, kind, y: RULER_TOP + 14 + i * (LANE_H + LANE_GAP), clips });
+    }
+  }
+
+  function resize(){
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = innerWidth; H = innerHeight;
+    canvas.width = W * dpr; canvas.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    headW = W < 700 ? 0 : HEAD_W;
+    build();
+  }
+
+  const pad = (n, l = 2) => String(n).padStart(l, '0');
+  function tc(sec){
+    const f = Math.floor((sec % 1) * FPS), s = Math.floor(sec) % 60,
+          m = Math.floor(sec / 60) % 60, h = Math.floor(sec / 3600);
+    return `${pad(h)}:${pad(m)}:${pad(s)}:${pad(f)}`;
+  }
+
+  function drawRuler(offset){
+    ctx.fillStyle = `rgba(${GREY},0.14)`;
+    ctx.fillRect(headW, RULER_TOP, W - headW, 1);
+    ctx.font = '9px "JetBrains Mono", monospace';
+    ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+    const s0 = Math.floor(offset / PPS) - 1, s1 = Math.ceil((offset + W) / PPS);
+    for (let s = s0; s <= s1; s++){
+      const x = Math.round(s * PPS - offset) + 0.5;
+      const major = s % 5 === 0;
+      ctx.fillStyle = `rgba(${GREY},${major ? 0.35 : 0.18})`;
+      ctx.fillRect(x, RULER_TOP - (major ? 8 : 4), 1, major ? 8 : 4);
+      if (major){
+        ctx.fillText(tc(Math.max(0, s)), x + 4, RULER_TOP - 14);
+        ctx.fillStyle = `rgba(${GREY},0.035)`;
+        ctx.fillRect(x, RULER_TOP, 1, H - RULER_TOP);
+      }
+    }
+  }
+
+  function drawClip(c, lane, x){
+    const y = lane.y, w = c.w, h = LANE_H;
+    let glow = 0;
+    if (mouse.active){
+      const dx = Math.max(x - mouse.x, 0, mouse.x - (x + w));
+      const dy = Math.max(y - mouse.y, 0, mouse.y - (y + h));
+      glow = Math.max(0, 1 - Math.hypot(dx, dy) / 240); glow *= glow;
+    }
+    const under = playX >= x && playX <= x + w;
+    const hot = Math.max(glow, under ? 0.6 : 0);
+    const col = c.accent ? COLORS.accent : COLORS[c.kind];
+    const isAudio = c.kind === 'audio';
+
+    ctx.fillStyle = `rgba(${col},${isAudio ? 0.06 : c.kind === 'gfx' ? 0.11 : 0.07})`;
+    ctx.fillRect(x, y, w - 1, h);
+    if (!isAudio){ ctx.fillStyle = `rgba(${col},0.14)`; ctx.fillRect(x, y, w - 1, 15); }
+    if (hot > 0){ ctx.fillStyle = `rgba(${RED},${hot * 0.08})`; ctx.fillRect(x, y, w - 1, h); }
+    ctx.strokeStyle = `rgba(${col},0.2)`; ctx.lineWidth = 1;
+    ctx.strokeRect(x + 0.5, y + 0.5, w - 2, h - 1);
+    if (hot > 0.02){ ctx.strokeStyle = `rgba(${RED},${hot * 0.7})`; ctx.strokeRect(x + 0.5, y + 0.5, w - 2, h - 1); }
+
+    if (!isAudio){
+      if (c.kind === 'video'){
+        ctx.beginPath();
+        for (let tx = 64; tx < w; tx += 64){
+          const ax = x + tx;
+          if (ax < headW || ax > W) continue;
+          ctx.moveTo(ax + 0.5, y + 15); ctx.lineTo(ax + 0.5, y + h);
+        }
+        ctx.strokeStyle = `rgba(${col},0.07)`; ctx.stroke();
+      }
+      if (w > 80){
+        ctx.font = '9px "JetBrains Mono", monospace';
+        ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+        ctx.fillStyle = `rgba(${GREY},${0.55 + hot * 0.4})`;
+        ctx.fillText(c.name, x + 8, y + 11);
+        if (c.accent){ ctx.fillStyle = `rgba(${RED},${0.6 + hot * 0.4})`; ctx.fillText('fx', x + w - 20, y + 11); }
+      }
+    } else {
+      const mid = y + h / 2, amp = h * 0.42;
+      ctx.beginPath();
+      for (let i = 0; i < c.amps.length; i++){
+        const ax = x + 2 + i * 2;
+        if (ax < headW || ax > W) continue;
+        const d = Math.abs(ax - playX);
+        const boost = d < 70 ? 1 + 0.3 * (1 - d / 70) * Math.sin(T * 14 + i) : 1;
+        const a = c.amps[i] * amp * boost;
+        ctx.moveTo(ax + 0.5, mid - a); ctx.lineTo(ax + 0.5, mid + a);
+      }
+      ctx.strokeStyle = `rgba(${col},${0.3 + hot * 0.5})`;
+      ctx.lineWidth = 1; ctx.stroke();
+    }
+  }
+
+  function drawLanes(offset){
+    const L = LOOP_SEC * PPS;
+    for (const lane of lanes){
+      ctx.fillStyle = 'rgba(255,255,255,0.015)';
+      ctx.fillRect(0, lane.y, W, LANE_H);
+      for (const c of lane.clips){
+        const base = (((c.x - offset) % L) + L) % L;
+        if (base - L + c.w > headW) drawClip(c, lane, base - L);
+        if (base < W) drawClip(c, lane, base);
+      }
+    }
+  }
+
+  function drawHeaders(){
+    if (!headW) return;
+    ctx.fillStyle = 'rgba(0,0,0,0.88)';
+    ctx.fillRect(0, RULER_TOP, headW, H - RULER_TOP);
+    ctx.fillStyle = `rgba(${GREY},0.18)`;
+    ctx.fillRect(headW - 1, RULER_TOP, 1, H - RULER_TOP);
+    ctx.font = '10px "JetBrains Mono", monospace';
+    ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+    ctx.fillStyle = `rgba(${GREY},0.55)`;
+    for (const lane of lanes) ctx.fillText(lane.label, 14, lane.y + LANE_H / 2);
+  }
+
+  function drawPlayhead(offset){
+    const x = Math.round(playX) + 0.5;
+    const g = ctx.createLinearGradient(x - 14, 0, x + 14, 0);
+    g.addColorStop(0, `rgba(${RED},0)`); g.addColorStop(0.5, `rgba(${RED},0.10)`); g.addColorStop(1, `rgba(${RED},0)`);
+    ctx.fillStyle = g;
+    ctx.fillRect(x - 14, RULER_TOP - 8, 28, H - RULER_TOP + 8);
+    ctx.fillStyle = `rgba(${RED},0.6)`;
+    ctx.fillRect(x - 0.5, RULER_TOP - 8, 1, H - RULER_TOP + 8);
+
+    ctx.fillStyle = `rgb(${RED})`;
+    ctx.beginPath();
+    ctx.moveTo(x - 6, RULER_TOP - 22); ctx.lineTo(x + 6, RULER_TOP - 22);
+    ctx.lineTo(x + 6, RULER_TOP - 12); ctx.lineTo(x, RULER_TOP - 4);
+    ctx.lineTo(x - 6, RULER_TOP - 12); ctx.closePath(); ctx.fill();
+
+    const label = tc((offset + playX) / PPS);
+    ctx.font = '11px "JetBrains Mono", monospace';
+    ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+    const tw = ctx.measureText(label).width + 14;
+    let lx = x + 12; if (lx + tw > W - 8) lx = x - 12 - tw;
+    ctx.fillStyle = 'rgba(0,0,0,0.75)'; ctx.fillRect(lx, RULER_TOP - 32, tw, 18);
+    ctx.strokeStyle = `rgba(${RED},0.5)`; ctx.strokeRect(lx + 0.5, RULER_TOP - 31.5, tw - 1, 17);
+    ctx.fillStyle = `rgb(${RED})`; ctx.fillText(label, lx + 7, RULER_TOP - 22);
+  }
+
+  function frame(now){
+    T = now / 1000;
+    scrollSmooth += (window.scrollY * 0.5 - scrollSmooth) * 0.08;
+    const offset = scrollSmooth + (reduce ? 0 : T * DRIFT);
+    const target = mouse.active
+      ? Math.max(mouse.x, headW)
+      : W * 0.5 + (reduce ? 0 : Math.sin(T * 0.35) * W * 0.28);
+    playX += (target - playX) * (reduce ? 1 : 0.14);
+
+    ctx.clearRect(0, 0, W, H);
+    drawRuler(offset);
+    drawLanes(offset);
+    drawHeaders();
+    drawPlayhead(offset);
+    requestAnimationFrame(frame);
+  }
+
+  addEventListener('pointermove', e => { mouse.x = e.clientX; mouse.y = e.clientY; mouse.active = true; }, { passive: true });
+  addEventListener('pointerup',     e => { if (e.pointerType === 'touch') mouse.active = false; });
+  addEventListener('pointercancel', e => { if (e.pointerType === 'touch') mouse.active = false; });
+  document.addEventListener('mouseleave', () => { mouse.active = false; });
+  addEventListener('resize', resize);
+
+  resize();
+  playX = W / 2;
+  requestAnimationFrame(frame);
+})();
+</script>
+<script>
+/* ================= TEXT ANIMATION =================
+   Edit TARGETS to change what animates:  [selector, mode, delay in ms]
+   modes:  'chars' = letters rise from a mask   (big headings)
+           'words' = words rise from a mask     (shorter headings)
+           'soft'  = words fade + un-blur up    (paragraphs)
+           'fade'  = whole element fades up     (small labels)          */
+(function textAnimations(){
+  const root = document.documentElement;
+  try {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const TARGETS = [
+      ['.hero-eyebrow',            'fade',  100],
+      ['.hero-intro p',            'fade',  250],
+      ['.hero-intro h1',           'chars', 350],
+      ['.hero-sub',                'soft',  800],
+      ['.section-header h2',       'chars',   0],
+      ['.did-head h2',             'chars',   0],
+      ['.did-label',               'fade',  250],
+      ['.section-head_count',      'fade',  250],
+      ['#tools > p',               'fade',  200],
+      ['.project-card .tc-range',  'fade',  150],
+      ['.project-card h3',         'words', 200],
+      ['.project-card p',          'fade',  400],
+      ['.project-card .tags',      'fade',  500],
+      ['.contact h2',              'words',   0]
+    ];
+    const STAGGER = { chars: 45, words: 80, soft: 20 };   // ms between units
+
+    const make = cls => { const s = document.createElement('span'); s.className = cls; return s; };
+
+    function makeUnit(text, mode, i){
+      const u = make('ta-unit');
+      u.textContent = text;
+      u.style.setProperty('--i', i);
+      if (mode === 'soft') return u;
+      const m = make('ta-mask');
+      m.append(u);
+      return m;
+    }
+
+    // walks text nodes only, so nested tags (like your red <span>) keep their styling
+    function split(node, ctx){
+      Array.from(node.childNodes).forEach(child => {
+        if (child.nodeType === 3){
+          const frag = document.createDocumentFragment();
+          child.textContent.split(/(\s+)/).forEach(part => {
+            if (!part) return;
+            if (/^\s+$/.test(part)){ frag.append(document.createTextNode(' ')); return; }
+            const word = make('ta-word');
+            word.setAttribute('aria-hidden', 'true');
+            const pieces = ctx.mode === 'chars' ? Array.from(part) : [part];
+            pieces.forEach(p => word.append(makeUnit(p, ctx.mode, ctx.i++)));
+            frag.append(word);
+          });
+          child.replaceWith(frag);
+        } else if (child.nodeType === 1){
+          split(child, ctx);
+        }
+      });
+    }
+
+    const animated = [];
+    TARGETS.forEach(([sel, mode, delay]) => {
+      document.querySelectorAll(sel).forEach(el => {
+        const label = el.textContent.replace(/\s+/g, ' ').trim();
+        if (!label) return;
+        el.style.setProperty('--d', delay + 'ms');
+        el.style.setProperty('--stagger', (STAGGER[mode] || 0) + 'ms');
+        if (mode === 'fade'){
+          el.classList.add('ta-fade');
+        } else {
+          split(el, { mode, i: 0 });
+          const sr = make('sr-only');            // real text for screen readers
+          sr.textContent = label;
+          el.prepend(sr);
+          el.classList.add(mode === 'soft' ? 'ta-soft' : 'ta-rise');
+        }
+        animated.push(el);
+      });
+    });
+
+    root.classList.remove('js-anim');            // hero is visible again, units hide themselves
+
+    const reveal = el => el.classList.add('is-in');
+    if (!('IntersectionObserver' in window)){ animated.forEach(reveal); return; }
+
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting){ reveal(e.target); io.unobserve(e.target); } });
+    }, { threshold: 0.2, rootMargin: '0px 0px -6% 0px' });
+
+    // two frames so the hidden state is painted before the first transition starts
+    requestAnimationFrame(() => requestAnimationFrame(() => animated.forEach(el => io.observe(el))));
+  } finally {
+    root.classList.remove('js-anim');            // never leave the hero hidden, whatever happens
+  }
+})();
+</script>
+<script>
+(function(){
+  const section = document.getElementById('did');
+  if (!section) return;
+  const rows = section.querySelectorAll('.did-row');
+  section.classList.add('did-ready');   // hidden states only apply once JS is running
+
+  if (!('IntersectionObserver' in window)){ rows.forEach(r => r.classList.add('in')); return; }
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.25 });
+  requestAnimationFrame(() => requestAnimationFrame(() => rows.forEach(r => io.observe(r))));
+})();
+</script>
+<script>
+/* ================= CARD VIDEO PLAYBACK =================
+   Thumbnail = background image on .card-media (see the style attribute).
+   Desktop: video fades in on hover, fades back to the thumbnail on leave.
+   Touch:   video plays while the card is mostly on screen.
+   To make them loop constantly on desktop, add `autoplay` to each <video>
+   and delete the `if (canHover)` branch below.                           */
+(function(){
+  const videos = document.querySelectorAll('.project-card video');
+  if (!videos.length) return;
+
+  // fade the video in only once it is really playing, so the thumbnail never flashes blank
+  videos.forEach(v => v.addEventListener('playing', () => v.classList.add('is-playing')));
+
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; // thumbnail stays
+
+  const play = v => { const p = v.play(); if (p && p.catch) p.catch(() => {}); };
+  const stop = v => {
+    v.classList.remove('is-playing');            // fade back to the thumbnail first
+    setTimeout(() => {                           // then rewind once it is hidden
+      if (!v.classList.contains('is-playing')){ v.pause(); v.currentTime = 0; }
+    }, 350);
+  };
+
+  const canHover = matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  if (canHover){
+    videos.forEach(v => {
+      const card = v.closest('.project-card');
+      card.addEventListener('mouseenter', () => play(v));
+      card.addEventListener('mouseleave', () => stop(v));
+    });
+  } else {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        const v = e.target.querySelector('video');
+        if (!v) return;
+        e.isIntersecting ? play(v) : stop(v);
+      });
+    }, { threshold: 0.6 });
+    videos.forEach(v => io.observe(v.closest('.project-card')));
+  }
+})();
+</script>
+</body>
+</html>
